@@ -78,6 +78,14 @@ export async function getSatoriFonts(headerFont: FontSpecification, bodyFont: Fo
 }
 
 async function fetchCjkFallback(): Promise<Buffer<ArrayBufferLike> | undefined> {
+  // 优先用仓库内自带的字体文件，避免构建机拉外网（CI 上 jsdelivr 会超时）
+  const bundled = path.join(QUARTZ, "fonts", "LXGWWenKai-Regular.ttf")
+  try {
+    return await fs.readFile(bundled)
+  } catch (error) {
+    // ignore and try cache / download
+  }
+
   const cacheDir = path.join(QUARTZ, ".quartz-cache", "fonts")
   const cachePath = path.join(cacheDir, "LXGWWenKai-Regular.ttf")
 

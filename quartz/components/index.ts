@@ -21,6 +21,7 @@ import MobileOnly from "./MobileOnly"
 import RecentNotes from "./RecentNotes"
 import Breadcrumbs from "./Breadcrumbs"
 import Comments from "./Comments"
+import Artalk from "./Artalk"
 import Flex from "./Flex"
 import ConditionalRender from "./ConditionalRender"
 import NavLinks from "./NavLinks"
@@ -59,6 +60,7 @@ export {
   NotFound,
   Breadcrumbs,
   Comments,
+  Artalk,
   Flex,
   ConditionalRender,
   NavLinks,

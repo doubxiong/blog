@@ -1083,6 +1083,19 @@ body[data-slug^="刻舟/"] article.popover-hint hr {
   border-top: 1px solid var(--fine);
 }
 
+/* 《鳃》的分片线：正文色的三个点，略淡，上下各约 2em --------------- */
+body[data-slug^="刻舟/"] article.popover-hint .poem-sep {
+  margin: 2em 0;
+  text-align: center;
+  color: inherit;
+  opacity: 0.55;
+  font-size: 0.95em;
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
+  line-height: 1.1;
+  user-select: none;
+}
+
 body[data-slug^="刻舟/"] article.popover-hint img {
   max-width: 100%;
   height: auto;

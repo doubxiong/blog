@@ -76,6 +76,7 @@ const config: QuartzConfig = {
       Plugin.HardLineBreaks(),
       // 2026-12 改版：句读结尾的单换行合并为空格（诗歌行保留换行），见 softBreaks.ts
       Plugin.SoftBreaks(),
+      Plugin.PoemSep(),
       Plugin.BeatBreak(),
       Plugin.TableOfContents(),
       Plugin.CrawlLinks({ markdownLinkResolution: "shortest", prettyLinks: false }),

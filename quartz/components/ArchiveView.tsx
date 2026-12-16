@@ -55,29 +55,36 @@ ArchiveView.afterDOMLoaded = `
   const chips = Array.from(root.querySelectorAll(".chip"))
   const rows = Array.from(root.querySelectorAll(".arc-row"))
   const blocks = Array.from(root.querySelectorAll(".year-block"))
+  const countEl = root.querySelector(".page-count")
+  const totalText = countEl ? countEl.textContent : ""
 
   const current = () => {
     const h = decodeURIComponent(location.hash.replace(/^#/, ""))
     return h && h !== "全部" ? h : "全部"
   }
 
+  // 注意：不能用 r.hidden —— .arc-row 的 display:grid 会盖掉浏览器默认的 [hidden]{display:none}，
+  // 结果是标签筛选只折叠了年份标题、行本身仍全量显示。这里统一用行内 display 控制。
   const apply = (tag) => {
     chips.forEach((c) => c.classList.toggle("on", c.dataset.tag === tag))
+    let shown = 0
     rows.forEach((r) => {
       const tags = (r.dataset.tags || "").split(" ").filter(Boolean)
-      const show = tag === "全部" || tags.includes(tag)
-      r.hidden = !show
+      const vis = tag === "全部" || tags.includes(tag)
+      r.style.display = vis ? "" : "none"
+      if (vis) shown += 1
     })
     blocks.forEach((b) => {
-      const any = Array.from(b.querySelectorAll(".arc-row")).some((r) => !r.hidden)
-      b.hidden = !any
+      const any = Array.from(b.querySelectorAll(".arc-row")).some((r) => r.style.display !== "none")
+      b.style.display = any ? "" : "none"
     })
+    if (countEl) countEl.textContent = tag === "全部" ? totalText : shown + "篇"
+    root.dataset.tag = tag
   }
 
   chips.forEach((c) => {
     c.addEventListener("click", () => {
       const tag = c.dataset.tag
-      const target = tag === "全部" ? " " : "#" + encodeURIComponent(tag)
       if (tag === "全部") {
         history.pushState(null, "", location.pathname + location.search)
         apply("全部")

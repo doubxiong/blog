@@ -1007,12 +1007,21 @@ body[data-slug^="刻舟/"] article.popover-hint {
   font-size: var(--read);
   line-height: 1.98;
   letter-spacing: 0.024em;
-  overflow-wrap: anywhere;
+  /* 2026-12-16：overflow-wrap:anywhere 在 WebKit（微信内置浏览器）里会让中文提前断行，
+     做成参差的右边缘；改成 break-word 并两端对齐，手机与桌面一致 */
+  overflow-wrap: break-word;
+  word-break: normal;
+  text-wrap: wrap;
+  text-align: justify;
+  text-justify: inter-ideograph;
 }
 
 body[data-slug^="刻舟/"] article.popover-hint > p {
   margin: 0 0 1.24em;
   line-height: inherit;
+  text-wrap: wrap;
+  text-align: justify;
+  text-justify: inter-ideograph;
 }
 
 body[data-slug^="刻舟/"] article.popover-hint li {

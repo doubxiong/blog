@@ -25,19 +25,27 @@ export default (() => {
     const init = `
 (function(){
   var tries = 0;
+  // 跟本站的开关走，不跟系统走：Quartz 把当前主题写在 <html saved-theme>。
+  // 不这样做的话，深色页面里评论框是一块白卡，而列表区又用了浅底深字，互相看不见。
+  function isDark(){
+    return document.documentElement.getAttribute('saved-theme') === 'dark';
+  }
   function boot(){
     if(!document.getElementById('artalk-comments')) return;
     if(!window.Artalk){ if(tries++ > 150) return; return setTimeout(boot, 60); }
-    window.Artalk.init({
+    var inst = window.Artalk.init({
       el: '#artalk-comments',
       pageKey: ${JSON.stringify(pageKey)},
       pageTitle: ${JSON.stringify(pageTitle)},
       site: ${JSON.stringify(SITE)},
       server: ${JSON.stringify(SERVER)},
-      // 本站自己的深色开关走 data-theme，不让 Artalk 自作主张跟随系统
-      darkMode: false,
+      darkMode: isDark(),
       useBackendConf: true
     });
+    // 用户点月亮/太阳时，同步切评论主题
+    new MutationObserver(function(){
+      if (inst && typeof inst.setDarkMode === 'function') inst.setDarkMode(isDark());
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['saved-theme'] });
   }
   boot();
 })();`

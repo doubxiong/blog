@@ -12,7 +12,7 @@ cssclasses: [home]
 
 <!-- LATEST:START -->
 
-### <a class="entry-title" href="/刻舟/2026-12-16_两棵树的四季">两棵树的四季</a> <span class="entry-date">· 2026.12.16</span>
+### <a class="entry-title" href="/刻舟/2026-12-16_两棵树的四季">两棵树</a> <span class="entry-date">· 2026.12.16</span>
 山谷里有两棵树。<span class="beat"></span>一棵长在南坡，底下埋着一块暗石。另一棵长在北坡的边上，枝条软，叶子密。
 
 ### <a class="entry-title" href="/刻舟/2021-12-31_辛丑年终总结">辛丑年终总结</a> <span class="entry-date">· 2021.12.31</span>

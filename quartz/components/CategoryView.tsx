@@ -3,12 +3,14 @@ import { CATEGORIES, getPosts } from "./postIndex"
 
 const DESC: Record<string, string> = {
   自省: "对着自己看：我是谁、我要成为什么、我哪里不对。",
-  旧事: "故乡、家人、小时候，和回不去的那些日子。",
+  故乡: "屋后的树、老屋、田和路：长大以前那个地方。",
   日常: "某一天发生了什么。琐碎，但是真的。",
   年终: "年末的那篇长文。一年一次，写了十年。",
   读书观影: "看完一本书、一部电影、一场演出之后。",
   记人: "写某个具体的人，和与他相处的那段时间。",
   短章: "不成篇的短句，情绪比道理多。",
+  寓言: "借物说事，故事自己把话说完。",
+  餐饮: "写吃。一顿饭、一家店、一次没吃到的羊排。",
 }
 
 const CategoryView: QuartzComponent = ({ fileData, allFiles }: QuartzComponentProps) => {

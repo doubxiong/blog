@@ -98,6 +98,8 @@ export default (() => {
         <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c37cea6a59434475984acf248365adb2"}' />
         {/* 2026-11-11 接入自建 Umami 统计（stats.doub.cc.cd，website id 6b383664-d072-4bd5-be05-d8a0c9ea6deb）：需要城市级访客位置，CF Web Analytics 只到国家且不存 IP；两个统计并存互为备份 */}
         <script defer src="https://stats.doub.cc.cd/script.js" data-website-id="6b383664-d072-4bd5-be05-d8a0c9ea6deb" />
+        {/* 2026-12-16 接入自建访问明细采集（v.doub.cc.cd，Cloudflare Worker + D1）：Umami 只做聚合、不存 IP；此采集记录脱敏 IP 与省份供后台查明细，后台 https://v.doub.cc.cd/admin */}
+        <script defer src="https://v.doub.cc.cd/b.js" />
 
         {css.map((resource) => CSSResourceToStyleElement(resource, true))}
         {js

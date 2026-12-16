@@ -24,6 +24,16 @@ import Comments from "./Comments"
 import Flex from "./Flex"
 import ConditionalRender from "./ConditionalRender"
 import NavLinks from "./NavLinks"
+import Masthead from "./Masthead"
+import HomeView from "./HomeView"
+import ArchiveView from "./ArchiveView"
+import CategoryView from "./CategoryView"
+import YearEnd from "./YearEnd"
+import Title from "./Title"
+import ArticleMeta from "./ArticleMeta"
+import ReadTools from "./ReadTools"
+import PrevNext from "./PrevNext"
+import SiteFooter from "./SiteFooter"
 
 export {
   ArticleTitle,
@@ -52,4 +62,14 @@ export {
   Flex,
   ConditionalRender,
   NavLinks,
+  Masthead,
+  HomeView,
+  ArchiveView,
+  CategoryView,
+  YearEnd,
+  Title,
+  ArticleMeta,
+  ReadTools,
+  PrevNext,
+  SiteFooter,
 }

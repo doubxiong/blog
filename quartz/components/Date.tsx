@@ -18,7 +18,7 @@ export function getDate(cfg: GlobalConfiguration, data: QuartzPluginData): Date 
   return data.dates?.[cfg.defaultDateType]
 }
 
-export function formatDate(d: Date, locale: ValidLocale = "en-US"): string {
+export function formatDate(d: Date, _locale: ValidLocale = "en-US"): string {
   // 2026-10-27：按作者自己的写法 2013.10.5（不补零）
   return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`
 }

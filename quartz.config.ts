@@ -20,13 +20,13 @@ const config: QuartzConfig = {
     ignorePatterns: ["private", "templates", ".obsidian"],
     defaultDateType: "created",
     theme: {
-      fontOrigin: "googleFonts",
+      fontOrigin: "local",
       cdnCaching: true,
       // 2026-10-27 换皮：拉丁字母用衬线（EB Garamond / Source Serif 4），
       // 中文由 custom.scss + Head.tsx 引入霞鹜文楷。见 02-Areas/工具/Quartz博客部署_T8.md
       typography: {
-        header: "EB Garamond",
-        body: "Source Serif 4",
+        header: "Georgia",
+        body: "Songti SC",
         code: "IBM Plex Mono",
       },
       // 2026-10-27 换皮：宣纸 / 墨 / 赭石
@@ -74,6 +74,8 @@ const config: QuartzConfig = {
       // 2026-10-27 修复「没分段」：日记/随笔为一行一句、无空行分隔；Obsidian 硬换行显示正常，
       // Quartz 默认按 CommonMark 合并成整段，启用 HardLineBreaks 让单个换行渲染为断行
       Plugin.HardLineBreaks(),
+      // 2026-12 改版：句读结尾的单换行合并为空格（诗歌行保留换行），见 softBreaks.ts
+      Plugin.SoftBreaks(),
       Plugin.BeatBreak(),
       Plugin.TableOfContents(),
       Plugin.CrawlLinks({ markdownLinkResolution: "shortest", prettyLinks: false }),

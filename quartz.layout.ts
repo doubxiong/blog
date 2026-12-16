@@ -1,52 +1,49 @@
 import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
 
-// 2026-10-27 版式改版（依据 opus 5.5 排版审稿）：
-//   · 单栏居中：去掉左右侧栏，站名/导航/搜索收进 title 上方的一行
-//   · 标签从标题下移到正文末尾
-//   · 日期只留一个，阅读时长不要
+// 云秋雁 · 刻舟 —— 2026-12 整体改版（依据派工令 2/2 设计令）
+//   · 全站单栏，页头为整宽细线一条：名字 + 朱印 + 英文名 + 四项导航 + 三个线描图标
+//   · 首页首屏、精选、近几篇由 HomeView 用组件渲染（内容文件正文留空）
+//   · 全部文章 / 分类 / 关于 同理，动态内容都在组件里，篇数不写死
+//   · 文章页：返回/字号/随机 + 标题 + 日期来源标签 + 正文 + 上下篇
 
-const isHome = (props: { fileData: { slug?: string } }) => props.fileData.slug === "index"
-const hasDate = (props: { fileData: { frontmatter?: Record<string, unknown> } }) =>
-  Boolean(props.fileData.frontmatter?.date)
+const slugOf = (p: { fileData: { slug?: string } }) => p.fileData.slug ?? ""
+const isArticle = (p: { fileData: { slug?: string } }) => {
+  const s = slugOf(p)
+  return s.startsWith("刻舟/") && !s.endsWith("/index")
+}
 
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
-  header: [
-    Component.PageTitle(),
-    Component.NavLinks(),
-    Component.Flex({
-      components: [{ Component: Component.Search() }, { Component: Component.Darkmode() }],
-      gap: "0.8rem",
-    }),
+  header: [Component.Masthead({ tools: [Component.Search(), Component.Darkmode()] })],
+  // 文章页的上下篇、关于页的年终总结都在正文之后：afterBody 只在 SharedLayout 上生效
+  afterBody: [
+    Component.ConditionalRender({ component: Component.YearEnd(), condition: (p) => slugOf(p) === "about" }),
+    Component.ConditionalRender({ component: Component.PrevNext(), condition: (p) => isArticle(p) }),
   ],
-  afterBody: [Component.TagList()],
-  footer: Component.Footer({
-    links: {
-      关于: "/about",
-    },
-  }),
+  footer: Component.SiteFooter(),
 }
 
 // 单篇文章
 export const defaultContentPageLayout: PageLayout = {
   beforeBody: [
+    Component.ConditionalRender({ component: Component.HomeView(), condition: (p) => slugOf(p) === "index" }),
     Component.ConditionalRender({
-      component: Component.ArticleTitle(),
-      condition: (p) => !isHome(p),
+      component: Component.ArchiveView(),
+      condition: (p) => slugOf(p) === "全部文章",
     }),
-    Component.ConditionalRender({
-      component: Component.ContentMeta({ showReadingTime: false }),
-      condition: (p) => hasDate(p),
-    }),
+    Component.ConditionalRender({ component: Component.CategoryView(), condition: (p) => slugOf(p) === "分类" }),
+    Component.ConditionalRender({ component: Component.ReadTools(), condition: (p) => isArticle(p) }),
+    Component.ConditionalRender({ component: Component.Title(), condition: (p) => isArticle(p) || slugOf(p) === "about" }),
+    Component.ConditionalRender({ component: Component.ArticleMeta(), condition: (p) => isArticle(p) }),
   ],
   left: [],
   right: [],
 }
 
-// 列表页（栏目 / 标签）
+// 列表页（标签页 / 文件夹页）也走同一套页头
 export const defaultListPageLayout: PageLayout = {
-  beforeBody: [Component.ArticleTitle()],
+  beforeBody: [],
   left: [],
   right: [],
 }

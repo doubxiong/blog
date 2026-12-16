@@ -5,7 +5,7 @@ import * as Component from "./quartz/components"
 //   · 全站单栏，页头为整宽细线一条：名字 + 朱印 + 英文名 + 四项导航 + 三个线描图标
 //   · 首页首屏、精选、近几篇由 HomeView 用组件渲染（内容文件正文留空）
 //   · 全部文章 / 分类 / 关于 同理，动态内容都在组件里，篇数不写死
-//   · 文章页：返回/字号/随机 + 标题 + 日期来源标签 + 正文 + 上下篇
+//   · 文章页：返回/字号/随机 + 标题 + 日期来源标签 + 正文 + 评论 + 上下篇
 
 const slugOf = (p: { fileData: { slug?: string } }) => p.fileData.slug ?? ""
 const isArticle = (p: { fileData: { slug?: string } }) => {
@@ -16,9 +16,10 @@ const isArticle = (p: { fileData: { slug?: string } }) => {
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
   header: [Component.Masthead({ tools: [Component.Search(), Component.Darkmode()] })],
-  // 文章页的上下篇、关于页的年终总结都在正文之后：afterBody 只在 SharedLayout 上生效
+  // 文章页的评论、上下篇，关于页的年终总结都在正文之后：afterBody 只在 SharedLayout 上生效
   afterBody: [
     Component.ConditionalRender({ component: Component.YearEnd(), condition: (p) => slugOf(p) === "about" }),
+    Component.ConditionalRender({ component: Component.Artalk(), condition: (p) => isArticle(p) }),
     Component.ConditionalRender({ component: Component.PrevNext(), condition: (p) => isArticle(p) }),
   ],
   footer: Component.SiteFooter(),

@@ -14,6 +14,13 @@ import { styleText } from "util"
 const defaultHeaderWeight = [700]
 const defaultBodyWeight = [400]
 
+// 2026-12-16 修：OG 社交分享图只有 EB Garamond / Source Serif 4（纯拉丁），
+// 中文字形缺失 -> 微信朋友圈缩略图全是豆腐块。页面正文的中文靠 custom.scss
+// 里的霞鹜文楷 webfont，但 satori 只认真实字体文件，故这里单独拉一份兜底。
+const CJK_FALLBACK_URL =
+  "https://cdn.jsdelivr.net/gh/lxgw/LxgwWenKai@v1.510/fonts/TTF/LXGWWenKai-Regular.ttf"
+const CJK_FALLBACK_NAME = "LXGW WenKai"
+
 export async function getSatoriFonts(headerFont: FontSpecification, bodyFont: FontSpecification) {
   // Get all weights for header and body fonts
   const headerWeights: FontWeight[] = (
@@ -55,6 +62,7 @@ export async function getSatoriFonts(headerFont: FontSpecification, bodyFont: Fo
     Promise.all(headerFontPromises),
     Promise.all(bodyFontPromises),
   ])
+  const cjkFontData = await fetchCjkFallback()
 
   // Filter out any failed fetches and combine header and body fonts
   const fonts: SatoriOptions["fonts"] = [
@@ -62,7 +70,39 @@ export async function getSatoriFonts(headerFont: FontSpecification, bodyFont: Fo
     ...bodyFonts.filter((font): font is NonNullable<typeof font> => font !== null),
   ]
 
+  if (cjkFontData) {
+    fonts.push({ name: CJK_FALLBACK_NAME, data: cjkFontData, weight: 400, style: "normal" })
+  }
+
   return fonts
+}
+
+async function fetchCjkFallback(): Promise<Buffer<ArrayBufferLike> | undefined> {
+  const cacheDir = path.join(QUARTZ, ".quartz-cache", "fonts")
+  const cachePath = path.join(cacheDir, "LXGWWenKai-Regular.ttf")
+
+  try {
+    return await fs.readFile(cachePath)
+  } catch (error) {
+    // ignore errors and fetch font
+  }
+
+  try {
+    const res = await fetch(CJK_FALLBACK_URL)
+    if (!res.ok) {
+      console.log(
+        styleText("yellow", `\nWarning: 中文字体兜底拉取失败: ${res.statusText}`),
+      )
+      return
+    }
+    const data = Buffer.from(await res.arrayBuffer())
+    await fs.mkdir(cacheDir, { recursive: true })
+    await fs.writeFile(cachePath, data)
+    return data
+  } catch (error) {
+    console.log(styleText("yellow", `\nWarning: 中文字体兜底拉取异常: ${error}`))
+    return
+  }
 }
 
 /**

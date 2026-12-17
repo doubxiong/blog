@@ -1083,6 +1083,29 @@ body[data-slug^="刻舟/"] article.popover-hint hr {
   border-top: 1px solid var(--fine);
 }
 
+/* 诗行断行：正文里的单换行由 BeatBreak 落成 <span class="beat">。
+   2026-12-17 补：此前这个类没有任何样式，诗句的换行等于不存在，整节糊成一段。 */
+body[data-slug^="刻舟/"] article.popover-hint .beat {
+  display: block;
+  height: 0.32em;
+}
+
+/* 《蜀中来客》：行紧、节松，左对齐（两端对齐会把短诗行拉开字距） */
+body[data-slug="刻舟/2021-11-21_蜀中来客"] article.popover-hint {
+  line-height: 1.95;
+  text-align: left;
+}
+
+body[data-slug="刻舟/2021-11-21_蜀中来客"] article.popover-hint > p {
+  margin-bottom: 2.1em;
+  text-align: left;
+  text-justify: none;
+}
+
+body[data-slug="刻舟/2021-11-21_蜀中来客"] article.popover-hint .beat {
+  height: 0.1em;
+}
+
 /* 《鳃》的分片线：正文色的三个点，略淡，上下各约 2em --------------- */
 body[data-slug^="刻舟/"] article.popover-hint .poem-sep {
   margin: 2em 0;

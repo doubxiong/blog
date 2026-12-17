@@ -80,6 +80,7 @@ export const CATEGORIES = [
   "消费主义",
   "送礼",
   "见闻",
+  "记忆",
 ]
 
 export function tagHref(tag: string): string {

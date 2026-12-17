@@ -1650,6 +1650,15 @@ body[data-slug^="刻舟/"] article.popover-hint .footnotes {
     margin-bottom: 1.02em;
   }
 
+  /* 《蜀中来客》手机端：小节距仍要明显大于行距 */
+  body[data-slug="刻舟/2021-11-21_蜀中来客"] article.popover-hint > p {
+    margin-bottom: 1.9em;
+  }
+
+  body[data-slug="刻舟/2021-11-21_蜀中来客"] article.popover-hint .beat {
+    height: 0.08em;
+  }
+
   .prevnext {
     grid-template-columns: 1fr;
     gap: 16px;

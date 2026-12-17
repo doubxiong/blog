@@ -79,6 +79,7 @@ export const CATEGORIES = [
   // 2026-12-17 新增
   "消费主义",
   "送礼",
+  "见闻",
 ]
 
 export function tagHref(tag: string): string {

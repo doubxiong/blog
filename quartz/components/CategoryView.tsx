@@ -15,11 +15,12 @@ const DESC: Record<string, string> = {
   // 2026-12-17 新增
   消费主义: "买东西的时候，顺便想了想自己究竟买了些什么。",
   送礼: "关于挑礼物、送礼物，以及那些不大好意思明说的心意。",
+  见闻: "出门走走，看看别处的人怎么过日子。",
 }
 
 // 2026-12-17：新标签按要求指向各自的标签页 /tags/<name>；
 // 其余既有分类仍走原来的 /全部文章#标签 锚点，不动。
-const TAG_PAGE_CATS = new Set(["消费主义", "送礼"])
+const TAG_PAGE_CATS = new Set(["消费主义", "送礼", "见闻"])
 
 const CategoryView: QuartzComponent = ({ fileData, allFiles }: QuartzComponentProps) => {
   if ((fileData.slug ?? "") !== "分类") return null

@@ -1,5 +1,5 @@
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
-import { CATEGORIES, getPosts } from "./postIndex"
+import { CATEGORIES, getPosts, tagHref } from "./postIndex"
 
 const DESC: Record<string, string> = {
   自省: "对着自己看：我是谁、我要成为什么、我哪里不对。",
@@ -12,7 +12,14 @@ const DESC: Record<string, string> = {
   现代诗: "分行写的。断句即呼吸，句读不收尾。",
   寓言: "借物说事，故事自己把话说完。",
   餐饮: "写吃。一顿饭、一家店、一次没吃到的羊排。",
+  // 2026-12-17 新增
+  消费主义: "买东西的时候，顺便想了想自己究竟买了些什么。",
+  送礼: "关于挑礼物、送礼物，以及那些不大好意思明说的心意。",
 }
+
+// 2026-12-17：新标签按要求指向各自的标签页 /tags/<name>；
+// 其余既有分类仍走原来的 /全部文章#标签 锚点，不动。
+const TAG_PAGE_CATS = new Set(["消费主义", "送礼"])
 
 const CategoryView: QuartzComponent = ({ fileData, allFiles }: QuartzComponentProps) => {
   if ((fileData.slug ?? "") !== "分类") return null
@@ -28,8 +35,9 @@ const CategoryView: QuartzComponent = ({ fileData, allFiles }: QuartzComponentPr
       <p class="cats-intro">一篇文章常常落在两三个标签里，不是非此即彼。</p>      <div class="cat-rows">
         {CATEGORIES.map((c) => {
           const n = posts.filter((p) => p.tagList.includes(c)).length
+          const href = TAG_PAGE_CATS.has(c) ? tagHref(c) : `${archive}#${encodeURIComponent(c)}`
           return (
-            <a class="cat-row" href={`${archive}#${encodeURIComponent(c)}`}>
+            <a class="cat-row" href={href}>
               <span class="cat-name">{c}</span>
               <span class="cat-desc">{DESC[c] ?? ""}</span>
               <span class="cat-n">{n}篇</span>

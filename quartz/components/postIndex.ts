@@ -65,7 +65,21 @@ export function postsByYear(posts: Post[]): { year: string; items: Post[] }[] {
   return order.sort((a, b) => (a < b ? 1 : -1)).map((y) => ({ year: y, items: map.get(y)! }))
 }
 
-export const CATEGORIES = ["自省", "日常", "读书观影", "年终", "记人", "故乡", "短章", "现代诗", "寓言", "餐饮"]
+export const CATEGORIES = [
+  "自省",
+  "日常",
+  "读书观影",
+  "年终",
+  "记人",
+  "故乡",
+  "短章",
+  "现代诗",
+  "寓言",
+  "餐饮",
+  // 2026-12-17 新增
+  "消费主义",
+  "送礼",
+]
 
 export function tagHref(tag: string): string {
   return "/tags/" + encodeURIComponent(tag)

@@ -81,6 +81,8 @@ export const CATEGORIES = [
   "送礼",
   "见闻",
   "记忆",
+  // 2026-12-18 新增
+  "旧事",
 ]
 
 export function tagHref(tag: string): string {

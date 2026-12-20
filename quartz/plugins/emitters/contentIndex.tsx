@@ -129,9 +129,15 @@ export const ContentIndex: QuartzEmitterPlugin<Partial<Options>> = (opts) => {
       }
 
       if (opts?.enableRSS) {
+        // 2026-12-20：订阅源只放文章（刻舟/日期_标题），不掺首页、全部文章、分类、关于等导航页，
+        // 否则这些没有日期的页面会按构建时间排在最前，把正文挤出十条。
+        const articleRe = /(^|\/)刻舟\/\d{4}-\d{2}-\d{2}_/
+        const rssIdx: ContentIndexMap = new Map(
+          Array.from(linkIndex).filter(([slug]) => articleRe.test(slug)),
+        )
         yield write({
           ctx,
-          content: generateRSSFeed(cfg, linkIndex, opts.rssLimit),
+          content: generateRSSFeed(cfg, rssIdx.size > 0 ? rssIdx : linkIndex, opts.rssLimit),
           slug: (opts?.rssSlug ?? "index") as FullSlug,
           ext: ".xml",
         })

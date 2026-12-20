@@ -2,7 +2,11 @@ import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } fro
 import { CATEGORIES, getPosts, tagHref } from "./postIndex"
 
 const DESC: Record<string, string> = {
-  自省: "对着自己看：我是谁、我要成为什么、我哪里不对。",
+  // 2026-12-20：「自省」拆分（描述为草稿，可随时改词）
+  自我: "当下的自我评估：平庸、想要什么、怕什么。",
+  少年: "十几岁到大学那几年：看自己不顺眼，也看别人不顺眼。",
+  写作: "想说点什么，以及为什么一直没动笔。",
+  工作: "读书、考研、上班：下一步往哪走。",
   故乡: "屋后的树、老屋、田和路：长大以前那个地方。",
   日常: "某一天发生了什么。琐碎，但是真的。",
   年终: "年末的那篇长文。一年一次，写了十年。",
@@ -24,7 +28,18 @@ const DESC: Record<string, string> = {
 
 // 2026-12-17：新标签按要求指向各自的标签页 /tags/<name>；
 // 其余既有分类仍走原来的 /全部文章#标签 锚点，不动。
-const TAG_PAGE_CATS = new Set(["消费主义", "送礼", "见闻", "记忆", "死亡", "艺术"])
+const TAG_PAGE_CATS = new Set([
+  "消费主义",
+  "送礼",
+  "见闻",
+  "记忆",
+  "死亡",
+  "艺术",
+  "自我",
+  "少年",
+  "写作",
+  "工作",
+])
 
 const CategoryView: QuartzComponent = ({ fileData, allFiles }: QuartzComponentProps) => {
   if ((fileData.slug ?? "") !== "分类") return null

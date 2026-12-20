@@ -66,7 +66,11 @@ export function postsByYear(posts: Post[]): { year: string; items: Post[] }[] {
 }
 
 export const CATEGORIES = [
-  "自省",
+  // 2026-12-20：「自省」拆成 自我 / 少年 / 写作 / 工作
+  "自我",
+  "少年",
+  "写作",
+  "工作",
   "日常",
   "读书观影",
   "年终",

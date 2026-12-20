@@ -94,6 +94,7 @@ const config: QuartzConfig = {
         enableSiteMap: true,
         enableRSS: true,
         rssLimit: 200,
+    rssFullHtml: true,
       }),
       Plugin.Assets(),
       Plugin.Static(),

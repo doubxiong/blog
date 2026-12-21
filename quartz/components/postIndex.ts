@@ -88,6 +88,10 @@ export const CATEGORIES = [
   // 2026-12-20 新增
   "死亡",
   "艺术",
+  // 2026-12-21 新增
+  "生病",
+  "独居",
+  "居家生活",
 ]
 
 export function tagHref(tag: string): string {

@@ -1,5 +1,6 @@
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
-import { CATEGORIES, getPosts, postsByYear } from "./postIndex"
+import { getPosts, postsByYear } from "./postIndex"
+import { collectTags } from "./tagRegistry"
 
 const ArchiveView: QuartzComponent = ({ fileData, allFiles }: QuartzComponentProps) => {
   if ((fileData.slug ?? "") !== "全部文章") return null
@@ -18,9 +19,9 @@ const ArchiveView: QuartzComponent = ({ fileData, allFiles }: QuartzComponentPro
         <button class="chip on" data-tag="全部" type="button">
           全部
         </button>
-        {CATEGORIES.map((c) => (
-          <button class="chip" data-tag={c} type="button">
-            {c}
+        {collectTags(posts).map((t) => (
+          <button class="chip" data-tag={t.tag} type="button">
+            {t.tag}
           </button>
         ))}
       </div>

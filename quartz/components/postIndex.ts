@@ -65,39 +65,6 @@ export function postsByYear(posts: Post[]): { year: string; items: Post[] }[] {
   return order.sort((a, b) => (a < b ? 1 : -1)).map((y) => ({ year: y, items: map.get(y)! }))
 }
 
-export const CATEGORIES = [
-  // 2026-12-20：「自省」拆成 自我 / 少年 / 写作 / 工作
-  "自我",
-  "少年",
-  "写作",
-  "工作",
-  "日常",
-  "读书观影",
-  "年终",
-  "记人",
-  "故乡",
-  "短章",
-  "现代诗",
-  "寓言",
-  "餐饮",
-  // 2026-12-17 新增
-  "消费主义",
-  "送礼",
-  "见闻",
-  "记忆",
-  // 2026-12-20 新增
-  "死亡",
-  "艺术",
-  // 2026-12-21 新增
-  "生病",
-  "独居",
-  "居家生活",
-]
-
-export function tagHref(tag: string): string {
-  return "/tags/" + encodeURIComponent(tag)
-}
-
 export function findPost(
   posts: Post[],
   title: string,

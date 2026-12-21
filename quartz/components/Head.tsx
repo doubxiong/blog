@@ -50,7 +50,13 @@ export default (() => {
             )}
           </>
         )}
-        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
+        {/* 2026-12-21：KaTeX 的 CSS / copy-tex 改为按需——只有页面上真的渲染出 .katex 元素才去加载，
+            无公式页面不再付 jsDelivr 的连接与 2.8KB CSS。原先这里是 jsdelivr 的 preconnect，也一并去掉。 */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){function go(){if(!document.querySelector(".katex")||window.__katexInjected)return;window.__katexInjected=1;var l=document.createElement("link");l.rel="stylesheet";l.href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css";document.head.appendChild(l);var s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js";s.defer=true;document.head.appendChild(s);}if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",go,{once:true});}else{go();}})();`,
+          }}
+        />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
         <meta name="og:site_name" content={cfg.pageTitle}></meta>

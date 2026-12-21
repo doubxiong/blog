@@ -56,21 +56,11 @@ export const Latex: QuartzTransformerPlugin<Partial<Options>> = (opts) => {
         }
       }
     },
+    // 2026-12-21：原来每页都注入 KaTeX 的 CSS + copy-tex.js，而站内 65 篇里 0 篇有公式。
+    // 改为不在这里注入；由 Head.tsx 里的 inline script 在 DOMContentLoaded 时检测到页面上真的存在
+    // .katex 元素（rehype-katex 渲染产出）才加载，公式页照旧有样式，无公式页零成本。
     externalResources() {
-      switch (engine) {
-        case "katex":
-          return {
-            css: [{ content: "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" }],
-            js: [
-              {
-                // fix copy behaviour: https://github.com/KaTeX/KaTeX/blob/main/contrib/copy-tex/README.md
-                src: "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js",
-                loadTime: "afterDOMReady",
-                contentType: "external",
-              },
-            ],
-          }
-      }
+      return undefined
     },
   }
 }

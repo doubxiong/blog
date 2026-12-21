@@ -1,5 +1,6 @@
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { getPosts } from "./postIndex"
+import { tagHref } from "./tagRegistry"
 
 // 文章页标题下的「日期 · 公开来源 · 分类标签」
 const ArticleMeta: QuartzComponent = ({ fileData, allFiles }: QuartzComponentProps) => {
@@ -22,7 +23,7 @@ const ArticleMeta: QuartzComponent = ({ fileData, allFiles }: QuartzComponentPro
         <>
           <span class="rm-dot">·</span>
           {post.tagList.map((t) => (
-            <a class="rm-tag" href={`/${encodeURI("全部文章")}#${encodeURIComponent(t)}`}>
+            <a class="rm-tag" href={tagHref(t)}>
               {t}
             </a>
           ))}

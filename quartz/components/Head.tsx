@@ -51,14 +51,6 @@ export default (() => {
           </>
         )}
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css"
-        />
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-bold.css"
-        />
         <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossOrigin="anonymous" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
@@ -94,12 +86,14 @@ export default (() => {
         <link rel="icon" href={iconPath} />
         <meta name="description" content={description} />
         <meta name="generator" content="Quartz" />
-        {/* 2026-10-30 接入 Cloudflare Web Analytics（site token c37cea6a59434475984acf248365adb2）：统计博客访问量，数据在 CF 账号 Analytics→Web Analytics 面板 */}
-        <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c37cea6a59434475984acf248365adb2"}' />
-        {/* 2026-11-11 接入自建 Umami 统计（stats.doub.cc.cd，website id 6b383664-d072-4bd5-be05-d8a0c9ea6deb）：需要城市级访客位置，CF Web Analytics 只到国家且不存 IP；两个统计并存互为备份 */}
-        <script defer src="https://stats.doub.cc.cd/script.js" data-website-id="6b383664-d072-4bd5-be05-d8a0c9ea6deb" />
-        {/* 2026-12-16 接入自建访问明细采集（v.doub.cc.cd，Cloudflare Worker + D1）：Umami 只做聚合、不存 IP；此采集记录脱敏 IP 与省份供后台查明细，后台 https://v.doub.cc.cd/admin */}
-        <script defer src="https://v.doub.cc.cd/b.js" />
+        {/* 2026-12-21 性能：三处统计（CF Web Analytics / Umami / 自建明细）原来在 head 里直接 defer 拉取，
+            首屏要为三个境外/自建域名各排一次连接。改为页面 load 后再注入——load 已在首屏之后，
+            访客记录几乎不受影响，但首屏不再等它们。token 与 website id 保持原值。 */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){function add(src,attrs){var s=document.createElement("script");s.src=src;s.defer=true;for(var k in attrs){s.setAttribute(k,attrs[k]);}document.head.appendChild(s);}function go(){if(window.__statsInjected)return;window.__statsInjected=1;add("https://static.cloudflareinsights.com/beacon.min.js",{"data-cf-beacon":"{\\"token\\":\\"c37cea6a59434475984acf248365adb2\\"}"});add("https://stats.doub.cc.cd/script.js",{"data-website-id":"6b383664-d072-4bd5-be05-d8a0c9ea6deb"});add("https://v.doub.cc.cd/b.js",{});}if(document.readyState==="complete"){setTimeout(go,0);}else{window.addEventListener("load",function(){setTimeout(go,0);},{once:true});}})();`,
+          }}
+        />
 
         {css.map((resource) => CSSResourceToStyleElement(resource, true))}
         {js

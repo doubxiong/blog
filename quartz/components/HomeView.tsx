@@ -60,8 +60,24 @@ const HomeView: QuartzComponent = ({ fileData, allFiles }: QuartzComponentProps)
             </span>
           </a>
         </div>
-        <img class="wash wash-day" src="/static/day.webp" alt="" aria-hidden="true" />
-        <img class="wash wash-night" src="/static/night.webp" alt="" aria-hidden="true" />
+        {/* 2026-12-21 性能：hero 两张水墨 wash 是装饰，给低优先级；暗色那张默认不可见，lazy 让浅色主题不用付它的流量 */}
+        <img
+          class="wash wash-day"
+          src="/static/day.webp"
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          fetchpriority="low"
+        />
+        <img
+          class="wash wash-night"
+          src="/static/night.webp"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          fetchpriority="low"
+        />
       </section>
 
       <section class="picks-block site-wrap">

@@ -1,0 +1,11 @@
+# build output
+public/
+node_modules/
+.quartz-cache/
+quartz/.quartz-cache/
+
+# os / editor noise
+.DS_Store
+*.log
+.vercel
+.wrangler

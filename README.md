@@ -1,5 +1,7 @@
 # Quartz v4
 
+站点（云秋雁）：<https://blog.doub.cc.cd/> ｜ 随笔与寓言，Quartz v4 生成、Cloudflare Pages 部署。
+
 ## 搜索引擎收录（本仓库的运维约定）
 
 - **IndexNow 密钥**：`quartz/static/_root/c42da224ca14d064ac499a494ff8ad93.txt`，文件名与文件内容必须**完全一致**（这是 IndexNow 的校验方式；2026-12-16 首次放置时两者不一致，导致密钥无效、提交被拒）。`_root/` 下的文件会被 `.github/workflows/deploy.yaml` 的「Copy root-level static files」步骤复制到站点根目录，所以它在 `https://blog.doub.cc.cd/<key>.txt` 可直接访问。

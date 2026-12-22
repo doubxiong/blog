@@ -7,7 +7,7 @@
 set -euo pipefail
 
 HOST="blog.doub.cc.cd"
-KEY="b5c8290852e94df7b1a05297b38b331d"
+KEY="c42da224ca14d064ac499a494ff8ad93"
 KEY_LOCATION="https://${HOST}/${KEY}.txt"
 ENDPOINT="https://api.indexnow.org/indexnow"
 

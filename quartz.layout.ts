@@ -18,9 +18,20 @@ export const sharedPageComponents: SharedLayout = {
   header: [Component.Masthead({ tools: [Component.Search(), Component.Darkmode()] })],
   // 文章页的评论、上下篇，关于页的年终总结都在正文之后：afterBody 只在 SharedLayout 上生效
   afterBody: [
-    Component.ConditionalRender({ component: Component.YearEnd(), condition: (p) => slugOf(p) === "about" }),
+    Component.ConditionalRender({
+      component: Component.YearEnd(),
+      condition: (p) => slugOf(p) === "about",
+    }),
     Component.ConditionalRender({ component: Component.Artalk(), condition: (p) => isArticle(p) }),
-    Component.ConditionalRender({ component: Component.PrevNext(), condition: (p) => isArticle(p) }),
+    Component.ConditionalRender({
+      component: Component.PrevNext(),
+      condition: (p) => isArticle(p),
+    }),
+    // 阅读深度埋点（2026-12-22）：只在文章页放标记，umami 里就有 read 事件可查
+    Component.ConditionalRender({
+      component: Component.ReadDepth(),
+      condition: (p) => isArticle(p),
+    }),
   ],
   footer: Component.SiteFooter(),
 }
@@ -28,15 +39,30 @@ export const sharedPageComponents: SharedLayout = {
 // 单篇文章
 export const defaultContentPageLayout: PageLayout = {
   beforeBody: [
-    Component.ConditionalRender({ component: Component.HomeView(), condition: (p) => slugOf(p) === "index" }),
+    Component.ConditionalRender({
+      component: Component.HomeView(),
+      condition: (p) => slugOf(p) === "index",
+    }),
     Component.ConditionalRender({
       component: Component.ArchiveView(),
       condition: (p) => slugOf(p) === "全部文章",
     }),
-    Component.ConditionalRender({ component: Component.CategoryView(), condition: (p) => slugOf(p) === "分类" }),
-    Component.ConditionalRender({ component: Component.ReadTools(), condition: (p) => isArticle(p) }),
-    Component.ConditionalRender({ component: Component.Title(), condition: (p) => isArticle(p) || slugOf(p) === "about" }),
-    Component.ConditionalRender({ component: Component.ArticleMeta(), condition: (p) => isArticle(p) }),
+    Component.ConditionalRender({
+      component: Component.CategoryView(),
+      condition: (p) => slugOf(p) === "分类",
+    }),
+    Component.ConditionalRender({
+      component: Component.ReadTools(),
+      condition: (p) => isArticle(p),
+    }),
+    Component.ConditionalRender({
+      component: Component.Title(),
+      condition: (p) => isArticle(p) || slugOf(p) === "about",
+    }),
+    Component.ConditionalRender({
+      component: Component.ArticleMeta(),
+      condition: (p) => isArticle(p),
+    }),
   ],
   left: [],
   right: [],

@@ -35,6 +35,7 @@ import ArticleMeta from "./ArticleMeta"
 import ReadTools from "./ReadTools"
 import PrevNext from "./PrevNext"
 import SiteFooter from "./SiteFooter"
+import ReadDepth from "./ReadDepth"
 
 export {
   ArticleTitle,
@@ -74,4 +75,5 @@ export {
   ReadTools,
   PrevNext,
   SiteFooter,
+  ReadDepth,
 }

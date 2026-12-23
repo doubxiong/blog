@@ -90,6 +90,8 @@ const config: QuartzConfig = {
       Plugin.ContentPage(),
       Plugin.FolderPage(),
       Plugin.TagPage(),
+      // 旧标签兼容页（2026-12-23 标签重构：拆分/归并后旧链接不 404）
+      Plugin.LegacyTagPage(),
       Plugin.ContentIndex({
         enableSiteMap: true,
         enableRSS: true,

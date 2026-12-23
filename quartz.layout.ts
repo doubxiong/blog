@@ -18,6 +18,8 @@ export const sharedPageComponents: SharedLayout = {
   header: [Component.Masthead({ tools: [Component.Search(), Component.Darkmode()] })],
   // 文章页的评论、上下篇，关于页的年终总结都在正文之后：afterBody 只在 SharedLayout 上生效
   afterBody: [
+    // 延伸阅读（2026-12-23）：正文之后、评论与页脚之前，按人工阅读路线给一行「接着读」
+    Component.ReadRoute(),
     Component.ConditionalRender({
       component: Component.YearEnd(),
       condition: (p) => slugOf(p) === "about",

@@ -154,7 +154,8 @@ body[data-slug="index"] .page-header .popover-hint {
   margin-inline: auto;
 }
 
-article.popover-hint {
+article.popover-hint,
+.page-listing {
   width: min(var(--wrap), calc(100% - 106px));
   margin-inline: auto;
 }
@@ -1352,7 +1353,8 @@ body[data-slug^="刻舟/"] article.popover-hint .footnotes {
 
   .page-header .popover-hint,
   .page-footer,
-  article.popover-hint {
+  article.popover-hint,
+  .page-listing {
     width: calc(100% - 60px);
   }
 

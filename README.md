@@ -4,7 +4,7 @@
 
 ## 搜索引擎收录（本仓库的运维约定）
 
-- **IndexNow 密钥**：`quartz/static/_root/c42da224ca14d064ac499a494ff8ad93.txt`，文件名与文件内容必须**完全一致**（这是 IndexNow 的校验方式；2026-12-16 首次放置时两者不一致，导致密钥无效、提交被拒）。`_root/` 下的文件会被 `.github/workflows/deploy.yaml` 的「Copy root-level static files」步骤复制到站点根目录，所以它在 `https://blog.doub.cc.cd/<key>.txt` 可直接访问。
+- **IndexNow 密钥**：`quartz/static/_root/23b92d11c7af68a1c4e246fcd36af9807ef2db13.txt`（2026-12-23 换钥；旧名 `c42da224ca14d064ac499a494ff8ad93.txt` 已让给第三方站点验证，同名文件内容不再是文件名），文件名与文件内容必须**完全一致**（这是 IndexNow 的校验方式；2026-12-16 首次放置时两者不一致，导致密钥无效、提交被拒）。`_root/` 下的文件会被 `.github/workflows/deploy.yaml` 的「Copy root-level static files」步骤复制到站点根目录，所以它在 `https://blog.doub.cc.cd/<key>.txt` 可直接访问。
 - **重新提交全部文章**（改了内容或新增文章后跑一次）：
   ```bash
   scripts/indexnow.sh              # sitemap 里的全部网址

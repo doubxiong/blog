@@ -90,9 +90,13 @@ const setup = () => {
     if (flush() || Date.now() - startedAt > 60000) window.clearInterval(pump)
   }, 1000)
 
+  // 只有真的滚动过才判比例。理由：位置推出来的比例在两种情况下会撒谎——
+  // 浏览器恢复上次滚动位置（重载时已到底），以及正文尚未排版完（高度近 0，比例直接到 100）。
+  // 2026-12-22 晚那四次"3 秒内 25/50/75/100 一起触发"就是这类，量出来正文其实有 3.6k–7.8k px。
+  let scrolled = false
   const readPos = () => {
     maxDepth = Math.max(maxDepth, depthNow())
-    if (Date.now() < armedAt) return
+    if (!scrolled || Date.now() < armedAt) return
     for (const b of BUCKETS) {
       if (maxDepth >= b) emit(b, false)
     }
@@ -100,6 +104,7 @@ const setup = () => {
 
   let raf = 0
   const onScroll = () => {
+    scrolled = true
     if (raf) return
     raf = window.requestAnimationFrame(() => {
       raf = 0
@@ -109,7 +114,8 @@ const setup = () => {
 
   const arm = window.setTimeout(() => {
     armedAt = 0
-    readPos()
+    // 只更新基线，不发事件：等第一次真实滚动再判
+    maxDepth = Math.max(maxDepth, depthNow())
   }, 3000)
 
   // 离场补发：记最大深度（按 10 取整），让"没滚动就走"的访问也留下一条 depth=0 的证据

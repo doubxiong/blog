@@ -4,11 +4,13 @@
 // 这个脚本在文章页按正文（article.popover-hint）的可见比例打点，事件名统一叫 read：
 //   depth=25 / 50 / 75 / 100  读到该比例时各发一次（载入后 3 秒内不判，避免短文章一进来就 100%）
 //   depth=0/10/…/100 + exit=1 离开页面（切标签、关闭、SPA 跳转）时补发一次，记下最大深度与停留秒数
+// 每条都带 px（正文高度）与 vp（视口高度）：一屏能看完的文章 depth 天然是 100，
+// 只有 px 明显大于 vp 时，"到底"才说明读者真滚过，读数侧靠这两个数剔掉假完成。
 // 读数口径（爬虫过滤在 SQL 侧）见 DoubHomeService/services/runtime/umami/blog-views.sh。
 // 注意：装了广告拦截的访客两个方向都记不到，这里不做补偿。
 
 type Umami = { track: (name: string, data?: Record<string, string>) => void }
-type Pending = { depth: string; secs: string; exit: string }
+type Pending = { depth: string; secs: string; exit: string; px: string; vp: string }
 
 const BUCKETS = [25, 50, 75, 100]
 
@@ -52,7 +54,13 @@ const setup = () => {
     while (queue.length > 0) {
       const item = queue.shift()!
       try {
-        umami.track("read", { depth: item.depth, secs: item.secs, exit: item.exit })
+        umami.track("read", {
+          depth: item.depth,
+          secs: item.secs,
+          exit: item.exit,
+          px: item.px,
+          vp: item.vp,
+        })
       } catch (_) {
         // 打点失败不打扰读者
       }
@@ -64,7 +72,15 @@ const setup = () => {
     const key = `${depth}:${isExit ? 1 : 0}`
     if (sent.has(key)) return
     sent.add(key)
-    queue.push({ depth: String(depth), secs: secs(), exit: isExit ? "1" : "0" })
+    // px/vp 一起带上：正文高度决定"100%"是不是天然成立的。一屏能看完的文章，
+    // depth 必然是 100，只有 px > vp 时"到底"才说明读者真滚过。
+    queue.push({
+      depth: String(depth),
+      secs: secs(),
+      exit: isExit ? "1" : "0",
+      px: String(Math.round(article.scrollHeight)),
+      vp: String(window.innerHeight),
+    })
     flush()
   }
 

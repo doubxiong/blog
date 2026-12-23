@@ -4,7 +4,6 @@ const links = [
   { label: "首页", href: "/", slug: "index" },
   { label: "全部文章", href: `/${encodeURI("全部文章")}`, slug: "全部文章" },
   { label: "分类", href: `/${encodeURI("分类")}`, slug: "分类" },
-  { label: "关于", href: "/about", slug: "about" },
 ]
 
 export interface MastheadOptions {
@@ -62,16 +61,17 @@ export default ((opts?: MastheadOptions) => {
     return (
       <header class="mast">
         <div class="mast-inner site-wrap">
-          {/* 2026-12-23：印章单独成链。此前整个 brand 是一个指向 / 的 <a>，
-              印章也被裹在里面，与「首页」重复、点不进栏目扉页。 */}
+          {/* 2026-12-23：页头三个元素各有各的去处。
+              云秋雁／Doub Vaelin → 关于页（个人介绍）；刻舟印章 → 栏目扉页。
+              此前整块是一个指向 / 的 <a>，印章和「关于」都和「首页」重复。 */}
           <div class="brand">
-            <a class="name" href="/" aria-label="云秋雁 · 返回首页">
+            <a class="name" href="/about" aria-label="云秋雁 · 关于我">
               云秋雁
             </a>
             <a class="seal" href="/刻舟/" aria-label="刻舟 · 栏目首页" title="刻舟 · 栏目首页">
               刻舟
             </a>
-            <a class="en" href="/" aria-label="Doub Vaelin · 返回首页">
+            <a class="en" href="/about" aria-label="Doub Vaelin · 关于我">
               Doub Vaelin
             </a>
           </div>

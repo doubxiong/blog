@@ -104,7 +104,10 @@ export default ((opts?: Partial<FolderContentOptions>) => {
 
     return (
       <div class="popover-hint">
-        <article class={classes}>{content}</article>
+        {/* 2026-12-23：补上 popover-hint。此前 class 只取 frontmatter.cssclasses，
+            栏目扉页的正文因此拿不到 `article.popover-hint` 的栏宽与居中留白，
+            在桌面端贴左、移动端贴边。 */}
+        <article class={["popover-hint", classes].filter(Boolean).join(" ")}>{content}</article>
         <div class="page-listing">
           {options.showFolderCount && (
             <p>

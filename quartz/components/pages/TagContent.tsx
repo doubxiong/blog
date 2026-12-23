@@ -8,6 +8,7 @@ import { htmlToJsx } from "../../util/jsx"
 import { i18n } from "../../i18n"
 import { ComponentChildren } from "preact"
 import { concatenateResources } from "../../util/resources"
+import { TAG_EPIGRAPHS } from "../tagRegistry"
 
 interface TagContentOptions {
   sort?: SortFn
@@ -113,10 +114,23 @@ export default ((opts?: Partial<TagContentOptions>) => {
         ...props,
         allFiles: pages,
       }
+      const epigraph = TAG_EPIGRAPHS[tag]
 
       return (
         <div class="popover-hint">
           <article class={classes}>{content}</article>
+          {epigraph && (
+            <div class="tag-intro">
+              <div class="page-head">
+                <h1>{tag}</h1>
+              </div>
+              <div class="tag-epigraph">
+                {epigraph.map((line) => (
+                  <p>{line}</p>
+                ))}
+              </div>
+            </div>
+          )}
           <div class="page-listing">
             <p>{i18n(cfg.locale).pages.tagContent.itemsUnderTag({ count: pages.length })}</p>
             <div>

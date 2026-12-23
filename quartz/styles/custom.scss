@@ -822,6 +822,52 @@ input:focus-visible {
 }
 
 /* ==========================================================================
+   标签页题记（/tags/<标签>，仅在 tagRegistry 里登记了题记的标签出现）
+   克制排法：正文宋体、无引号、无署名、无卡片与装饰线。
+   ========================================================================== */
+/* 标签页题记（/tags/<标签>，仅在 tagRegistry 里登记了题记的标签出现）
+   克制排法：正文宋体、无引号、无署名、无卡片与装饰线。 */
+body[data-slug="tags/朝花夕拾"] {
+  --wrap: 825px;
+}
+
+body[data-slug="tags/朝花夕拾"] .popover-hint {
+  width: min(var(--wrap), calc(100% - 106px));
+  margin-inline: auto;
+}
+
+.tag-intro {
+  margin-top: 46px;
+}
+
+.tag-epigraph {
+  margin: 14px 0 0;
+}
+
+.tag-epigraph p {
+  margin: 0;
+  font-size: var(--read);
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+.tag-epigraph p + p {
+  margin-top: 0.55em;
+}
+
+@media (max-width: 760px) {
+  body[data-slug="tags/朝花夕拾"] .popover-hint {
+    width: calc(100% - 60px);
+  }
+}
+
+@media (max-width: 365px) {
+  body[data-slug="tags/朝花夕拾"] .popover-hint {
+    width: calc(100% - 32px);
+  }
+}
+
+/* ==========================================================================
    关于
    ========================================================================== */
 .about-head {

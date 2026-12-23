@@ -827,11 +827,11 @@ input:focus-visible {
    ========================================================================== */
 /* 标签页题记（/tags/<标签>，仅在 tagRegistry 里登记了题记的标签出现）
    克制排法：正文宋体、无引号、无署名、无卡片与装饰线。 */
-body[data-slug="tags/朝花夕拾"] {
+body[data-slug="tags/旧日回响"] {
   --wrap: 825px;
 }
 
-body[data-slug="tags/朝花夕拾"] .popover-hint {
+body[data-slug="tags/旧日回响"] .popover-hint {
   width: min(var(--wrap), calc(100% - 106px));
   margin-inline: auto;
 }
@@ -856,13 +856,13 @@ body[data-slug="tags/朝花夕拾"] .popover-hint {
 }
 
 @media (max-width: 760px) {
-  body[data-slug="tags/朝花夕拾"] .popover-hint {
+  body[data-slug="tags/旧日回响"] .popover-hint {
     width: calc(100% - 60px);
   }
 }
 
 @media (max-width: 365px) {
-  body[data-slug="tags/朝花夕拾"] .popover-hint {
+  body[data-slug="tags/旧日回响"] .popover-hint {
     width: calc(100% - 32px);
   }
 }

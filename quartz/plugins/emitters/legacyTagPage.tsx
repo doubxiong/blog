@@ -56,6 +56,28 @@ export const LegacyTagPage: QuartzEmitterPlugin = () => {
       for (const tag of Object.keys(LEGACY_TAGS)) {
         if (liveTags.has(tag)) continue
         const slug = joinSegments("tags", tag) as FullSlug
+
+        // 整名替换过的系列：旧地址直接跳转，不列文章、不留旧名称在导航里。
+        const info = LEGACY_TAGS[tag]
+        if (info.redirect && info.alias) {
+          const target = "/tags/" + encodeURIComponent(info.alias)
+          const base = cfg.baseUrl ? `https://${cfg.baseUrl}` : ""
+          const html = [
+            "<!DOCTYPE html>",
+            `<html lang="zh" dir="ltr"><head><meta charset="utf-8"/>`,
+            `<title>${tag}｜${info.alias}</title>`,
+            `<meta name="robots" content="noindex,follow"/>`,
+            `<link rel="canonical" href="${base}${target}"/>`,
+            `<meta http-equiv="refresh" content="0; url=${target}"/>`,
+            `</head><body style="margin:0;padding:22vh 24px 0;text-align:center;font-family:Georgia,'Songti SC',serif;line-height:1.9">`,
+            `<p style="margin:0;font-size:16px"><a href="${target}" style="color:inherit">${info.alias}</a></p>`,
+            `<script>location.replace(${JSON.stringify(target)})</script>`,
+            `</body></html>`,
+          ].join("")
+          yield write({ ctx, content: html, slug, ext: ".html" })
+          continue
+        }
+
         const [tree, vfile] = defaultProcessedContent({
           slug,
           frontmatter: { title: tag, tags: [] },

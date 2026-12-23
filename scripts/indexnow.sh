@@ -8,7 +8,7 @@ set -euo pipefail
 
 HOST="blog.doub.cc.cd"
 KEY="23b92d11c7af68a1c4e246fcd36af9807ef2db13"
-KEY_LOCATION="https://${HOST}/${KEY}.txt"
+KEY_LOCATION="https://${HOST}/static/${KEY}.txt"   # 根目录留空给第三方站点验证
 ENDPOINT="https://api.indexnow.org/indexnow"
 
 urls=()

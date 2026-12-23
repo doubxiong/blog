@@ -219,6 +219,13 @@ input:focus-visible {
     inset 0 0 0 2px rgba(0, 0, 0, 0.06);
 }
 
+/* 印章现在是自己指向栏目扉页的链接：hover 不能套全局 a:hover 的红字，
+   否则红底红字看不见。 */
+.brand .seal:hover {
+  color: #fff6df;
+  filter: brightness(1.08);
+}
+
 .brand .en {
   font-family: var(--en);
   font-style: italic;

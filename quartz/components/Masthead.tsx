@@ -62,13 +62,19 @@ export default ((opts?: MastheadOptions) => {
     return (
       <header class="mast">
         <div class="mast-inner site-wrap">
-          <a class="brand" href="/" aria-label="云秋雁 · 返回首页">
-            <span class="name">云秋雁</span>
-            <span class="seal" aria-hidden="true">
+          {/* 2026-12-23：印章单独成链。此前整个 brand 是一个指向 / 的 <a>，
+              印章也被裹在里面，与「首页」重复、点不进栏目扉页。 */}
+          <div class="brand">
+            <a class="name" href="/" aria-label="云秋雁 · 返回首页">
+              云秋雁
+            </a>
+            <a class="seal" href="/刻舟/" aria-label="刻舟 · 栏目首页" title="刻舟 · 栏目首页">
               刻舟
-            </span>
-            <span class="en">Doub Vaelin</span>
-          </a>
+            </a>
+            <a class="en" href="/" aria-label="Doub Vaelin · 返回首页">
+              Doub Vaelin
+            </a>
+          </div>
 
           <nav class="mast-nav" id="mastNav" aria-label="主导航">
             {links.map((l) => (

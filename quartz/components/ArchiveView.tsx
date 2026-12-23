@@ -1,6 +1,6 @@
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { getPosts, postsByYear } from "./postIndex"
-import { collectTags } from "./tagRegistry"
+import { collectTags, visibleTags } from "./tagRegistry"
 
 const ArchiveView: QuartzComponent = ({ fileData, allFiles }: QuartzComponentProps) => {
   if ((fileData.slug ?? "") !== "全部文章") return null
@@ -36,7 +36,7 @@ const ArchiveView: QuartzComponent = ({ fileData, allFiles }: QuartzComponentPro
             <a class="arc-row" href={p.href} data-tags={p.tagList.join(" ")}>
               <span class="arc-date">{p.md}</span>
               <span class="arc-title">{p.title}</span>
-              <span class="arc-tags">{p.tagList.join(" · ")}</span>
+              <span class="arc-tags">{visibleTags(p.tagList).join(" · ")}</span>
               <span class="arc-arrow" aria-hidden="true">
                 →
               </span>

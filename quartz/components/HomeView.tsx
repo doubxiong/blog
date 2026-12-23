@@ -1,5 +1,6 @@
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { findPost, getPosts } from "./postIndex"
+import { visibleTags } from "./tagRegistry"
 
 const PICKS = [
   {
@@ -125,7 +126,7 @@ const HomeView: QuartzComponent = ({ fileData, allFiles }: QuartzComponentProps)
             <a class="post-row" href={p.href}>
               <span class="post-date">{p.dateText}</span>
               <h3>{p.title}</h3>
-              <span class="post-tag">{p.tagList[0] ?? ""}</span>
+              <span class="post-tag">{visibleTags(p.tagList)[0] ?? ""}</span>
               <span class="post-arrow" aria-hidden="true">
                 ↗
               </span>

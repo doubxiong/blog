@@ -1743,3 +1743,320 @@ body[data-slug^="刻舟/"] article.popover-hint .footnotes {
     gap: 13px;
   }
 }
+
+/* ==========================================================================
+   分类页重构（2026-12-23）：人工阅读路线 + 三维筛选 + 搜索
+   克制排法：细线分组、小字标签、无卡片无渐变，沿用正文版心（825px）。
+   ========================================================================== */
+.read-routes {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid var(--fine);
+}
+
+.read-routes > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.read-routes > summary::-webkit-details-marker {
+  display: none;
+}
+
+.read-routes > summary::after {
+  content: "收起";
+  margin-left: auto;
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--faint);
+}
+
+.read-routes:not([open]) > summary::after {
+  content: "展开";
+}
+
+.rr-head {
+  font-family: var(--sans);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--faint);
+}
+
+.rr-list {
+  display: grid;
+  gap: 18px;
+  margin-top: 16px;
+}
+
+.rr-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.rr-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin: 6px 0 0;
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+.rr-link {
+  color: var(--muted);
+  border-bottom: 1px solid transparent;
+  transition: color 0.16s ease;
+}
+
+.rr-link:hover {
+  color: var(--red);
+  border-bottom-color: var(--fine);
+}
+
+.rr-arw {
+  font-size: 12px;
+  color: var(--faint);
+}
+
+.cat-filters {
+  display: grid;
+  gap: 12px;
+  margin-top: 34px;
+  padding-top: 20px;
+  border-top: 1px solid var(--fine);
+}
+
+.cf-row {
+  display: grid;
+  grid-template-columns: 62px 1fr;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.cf-label {
+  font-family: var(--sans);
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  color: var(--faint);
+}
+
+.cf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.cf-n {
+  margin-left: 5px;
+  font-family: var(--en);
+  font-size: 11px;
+  color: var(--faint);
+}
+
+.chip.on .cf-n {
+  color: var(--paper);
+  opacity: 0.72;
+}
+
+.cf-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--fine);
+}
+
+.cf-search {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 0;
+  border: 0;
+  border-bottom: 1px dashed transparent;
+  background: none;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  color: var(--faint);
+}
+
+.cf-search::placeholder {
+  color: var(--faint);
+  opacity: 0.8;
+}
+
+.cf-search:focus {
+  outline: none;
+  border-bottom-color: var(--fine);
+}
+
+.cf-count {
+  font-family: var(--sans);
+  font-size: 12.5px;
+  color: var(--faint);
+  white-space: nowrap;
+}
+
+.cf-clear {
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  color: var(--red);
+  cursor: pointer;
+}
+
+.cf-desc {
+  margin: 14px 0 0;
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: var(--faint);
+}
+
+.cf-desc-line {
+  display: block;
+}
+
+.cf-desc b {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.cat-list {
+  margin-top: 10px;
+}
+
+.cat-empty {
+  margin: 46px 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* 文章末尾的延伸阅读 ---------------------------------------------------- */
+.read-on {
+  width: min(var(--wrap), calc(100% - 106px));
+  margin: 56px auto 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--fine);
+}
+
+.ro-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--faint);
+}
+
+.ro-row + .ro-row {
+  margin-top: 10px;
+}
+
+.ro-title {
+  color: var(--muted);
+}
+
+.ro-go {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.ro-link {
+  color: var(--muted);
+  transition: color 0.16s ease;
+}
+
+.ro-link:hover {
+  color: var(--red);
+}
+
+.ro-arw {
+  color: var(--red);
+  opacity: 0.6;
+}
+
+/* 旧标签兼容页的说明 ---------------------------------------------------- */
+.tag-legacy-note {
+  margin: 16px 0 0;
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+.tag-legacy-note a {
+  color: var(--red);
+}
+
+/* 旧标签兼容页沿用标签页版心（div.popover-hint 不吃 article.popover-hint 的宽度规则） */
+body[data-slug^="tags/"] .legacy-tag {
+  --wrap: 825px;
+  width: min(var(--wrap), calc(100% - 106px));
+  margin-inline: auto;
+}
+
+@media (max-width: 760px) {
+  body[data-slug^="tags/"] .legacy-tag {
+    width: calc(100% - 60px);
+  }
+}
+
+@media (max-width: 365px) {
+  body[data-slug^="tags/"] .legacy-tag {
+    width: calc(100% - 32px);
+  }
+}
+
+@media (max-width: 760px) {
+  .cf-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .cf-bar {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+
+  .cf-search {
+    flex: 1 1 100%;
+  }
+
+  .rr-chain {
+    gap: 6px;
+    font-size: 14px;
+  }
+
+  .cat-list .arc-date {
+    font-size: 13px;
+  }
+
+  .read-on {
+    width: calc(100% - 60px);
+    margin-top: 44px;
+  }
+
+  .ro-row {
+    gap: 4px 10px;
+  }
+
+  .ro-title {
+    width: 100%;
+  }
+}
+
+@media (max-width: 365px) {
+  .read-on {
+    width: calc(100% - 32px);
+  }
+}

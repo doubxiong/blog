@@ -2,7 +2,7 @@
 title: "[影评]All about Anna"
 date: 2018-05-27
 source: QQ空间（哆啦A没有梦）
-tags: [读书观影]
+tags: [读书观影, 影评]
 ---
 
 在music 陈奕迅《红玫瑰》http://url.cn/54hh4RV 下食用

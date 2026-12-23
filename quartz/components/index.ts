@@ -36,6 +36,8 @@ import ReadTools from "./ReadTools"
 import PrevNext from "./PrevNext"
 import SiteFooter from "./SiteFooter"
 import ReadDepth from "./ReadDepth"
+import ReadRoute from "./ReadRoute"
+import LegacyTagContent from "./LegacyTagContent"
 
 export {
   ArticleTitle,
@@ -76,4 +78,6 @@ export {
   PrevNext,
   SiteFooter,
   ReadDepth,
+  ReadRoute,
+  LegacyTagContent,
 }

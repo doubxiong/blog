@@ -105,6 +105,9 @@ export default (() => {
               // /?nostats=0 撤销。umami 不存原始 IP，事后无法把自己从数据里认出来，
               // 因此只能从源头断：作者自己的 Mac / iPhone / K70 不再产生任何会话。
               try{
+                // 2026-12-24 UA 规则：机型串认得出的自有设备，不依赖任何本地存储，直接从源头断。
+                // 清单与 v.doub.cc.cd 的 blog_visits Worker 的 SELF_UA 保持一致。
+                if(/23113RKC6C/i.test(navigator.userAgent||"")){window.__statsOptOut=1;return;}
                 var q=location.search||"";
                 if(/[?&]nostats=0(&|$)/.test(q)){localStorage.removeItem("doub-nostats");}
                 else if(/[?&]nostats(=|&|$)/.test(q)){localStorage.setItem("doub-nostats","1");}

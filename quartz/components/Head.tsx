@@ -100,7 +100,17 @@ export default (() => {
             访客记录几乎不受影响，但首屏不再等它们。token 与 website id 保持原值。 */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){function add(src,attrs){var s=document.createElement("script");s.src=src;s.defer=true;for(var k in attrs){s.setAttribute(k,attrs[k]);}document.head.appendChild(s);}function go(){if(window.__statsInjected)return;window.__statsInjected=1;add("https://static.cloudflareinsights.com/beacon.min.js",{"data-cf-beacon":"{\\"token\\":\\"c37cea6a59434475984acf248365adb2\\"}"});add("https://stats.doub.cc.cd/script.js",{"data-website-id":"6b383664-d072-4bd5-be05-d8a0c9ea6deb"});add("https://v.doub.cc.cd/b.js",{});}if(document.readyState==="complete"){setTimeout(go,0);}else{window.addEventListener("load",function(){setTimeout(go,0);},{once:true});}})();`,
+            __html: `(function(){
+              // 2026-12-24 自有设备豁免：任一设备访问一次 /?nostats 就永久不再注入统计，
+              // /?nostats=0 撤销。umami 不存原始 IP，事后无法把自己从数据里认出来，
+              // 因此只能从源头断：作者自己的 Mac / iPhone / K70 不再产生任何会话。
+              try{
+                var q=location.search||"";
+                if(/[?&]nostats=0(&|$)/.test(q)){localStorage.removeItem("doub-nostats");}
+                else if(/[?&]nostats(=|&|$)/.test(q)){localStorage.setItem("doub-nostats","1");}
+                if(localStorage.getItem("doub-nostats")==="1"){window.__statsOptOut=1;return;}
+              }catch(e){}
+              function add(src,attrs){var s=document.createElement("script");s.src=src;s.defer=true;for(var k in attrs){s.setAttribute(k,attrs[k]);}document.head.appendChild(s);}function go(){if(window.__statsInjected)return;window.__statsInjected=1;add("https://static.cloudflareinsights.com/beacon.min.js",{"data-cf-beacon":"{\\"token\\":\\"c37cea6a59434475984acf248365adb2\\"}"});add("https://stats.doub.cc.cd/script.js",{"data-website-id":"6b383664-d072-4bd5-be05-d8a0c9ea6deb"});add("https://v.doub.cc.cd/b.js",{});}if(document.readyState==="complete"){setTimeout(go,0);}else{window.addEventListener("load",function(){setTimeout(go,0);},{once:true});}})();`,
           }}
         />
 

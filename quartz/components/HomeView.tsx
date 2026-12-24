@@ -54,7 +54,7 @@ const HomeView: QuartzComponent = ({ fileData, allFiles }: QuartzComponentProps)
             <br />
             成长为一个懵懂无知矫情的青年。
           </p>
-          <a class="about-link" href="/about">
+          <a class="about-link" href="/author">
             名字换过几次，没换过人。
             <span class="arw" aria-hidden="true">
               →

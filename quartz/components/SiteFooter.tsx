@@ -5,7 +5,7 @@ const SiteFooter: QuartzComponent = (_props: QuartzComponentProps) => {
   return (
     <footer class="site-foot">
       <div class="site-wrap foot-inner">
-        <span class="foot-left">© {year} 云秋雁 · Doub Vaelin</span>
+        <span class="foot-left">© {year} <a class="foot-author" href="/author">云秋雁</a> · Doub Vaelin</span>
         <span class="foot-right">
           <a href="/about">关于我</a>
           <a href="/index.xml">RSS</a>

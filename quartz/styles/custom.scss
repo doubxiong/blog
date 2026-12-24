@@ -2069,3 +2069,569 @@ body[data-slug^="tags/"] .legacy-tag {
     width: calc(100% - 32px);
   }
 }
+
+/* ==========================================================================
+   作者小传（/author）—— 2026-12-24
+   私人文集的扉页：一个名字、一段小传、一首诗、一份行年、一册访客簿。
+   整页只服从阅读：没有头像、卡片、徽章墙、入场动画。
+   ========================================================================== */
+body[data-slug="author"] {
+  --wrap: 670px;
+}
+
+/* 署名 */
+.author-head {
+  margin-top: 46px;
+}
+
+.author-head h1 {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.08em;
+}
+
+.author-head .author-en {
+  margin: 12px 0 0;
+  font-family: var(--en);
+  font-style: italic;
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+/* 小传正文 */
+body[data-slug="author"] article.popover-hint {
+  margin-top: 40px;
+  font-size: 18px;
+  line-height: 1.95;
+  letter-spacing: 0.01em;
+}
+
+body[data-slug="author"] article.popover-hint > p {
+  margin: 0 0 1.05em;
+}
+
+/* 第 2 段「我很喜欢这个『辗转数地』。」——独立成段，之后稍作留白 */
+body[data-slug="author"] article.popover-hint > p:nth-of-type(2) {
+  margin-bottom: 1.6em;
+}
+
+/* 第 15 段「往后倘若有什么了不起的事迹，再回来补充。」——
+   读完像是收尾了，再翻出「其实还有一件事情」，所以这里要空一大口 */
+body[data-slug="author"] article.popover-hint > p:nth-of-type(15) {
+  margin-bottom: 2.8em;
+}
+
+/* 第 18 段「吾道孤矣！废话流后继无人。」——引文，轻微缩进，不加边框不加底色 */
+body[data-slug="author"] article.popover-hint > p:nth-of-type(18) {
+  padding-left: 1.4em;
+  color: var(--muted);
+}
+
+/* 第 21 段「我到哪里去找你呢？」之后，留出进入诗的呼吸 */
+body[data-slug="author"] article.popover-hint > p:nth-of-type(21) {
+  margin-bottom: 0;
+}
+
+/* 诗 */
+.author-poem {
+  margin: 76px 0 0;
+  text-align: center;
+}
+
+.author-poem::before {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 1px;
+  margin: 0 auto 52px;
+  background: var(--fine);
+}
+
+.author-poem .poem-title {
+  margin: 0 0 2em;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+  line-height: 1.6;
+}
+
+.author-poem .poem-stanza {
+  margin: 0 0 1.5em;
+  font-size: 19px;
+  line-height: 2.2;
+  letter-spacing: 0.07em;
+  white-space: nowrap;
+}
+
+.author-poem .poem-stanza:last-child {
+  margin-bottom: 0;
+}
+
+/* 行年 */
+.author-years {
+  margin-top: 84px;
+  padding-top: 26px;
+  border-top: 1px solid var(--fine);
+}
+
+.ay-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.ay-lede {
+  margin: 7px 0 22px;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.ay-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.ay-row {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--fine) 55%, transparent);
+}
+
+.ay-row:last-child {
+  border-bottom: 0;
+}
+
+.ay-year {
+  font-family: var(--en);
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.ay-name {
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.ay-row:hover .ay-name {
+  color: var(--red);
+}
+
+/* 访客簿 */
+.guestbook {
+  margin-top: 84px;
+  padding-top: 26px;
+  border-top: 1px solid var(--fine);
+}
+
+.gb-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.gb-lede {
+  margin: 10px 0 0;
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--muted);
+}
+
+.gb-lede + .gb-lede {
+  margin-top: 2px;
+}
+
+.gb-form {
+  margin-top: 26px;
+}
+
+.gb-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.gb-field {
+  display: block;
+}
+
+.gb-field-text {
+  margin-top: 16px;
+}
+
+/* 字段名只给读屏，界面上靠占位文字说话 */
+.gb-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.gb-nick,
+.gb-link,
+.gb-text,
+.gb-captcha-value {
+  width: 100%;
+  box-sizing: border-box;
+  border: 0;
+  border-bottom: 1px solid var(--fine);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 16.5px;
+  line-height: 1.7;
+  padding: 9px 2px;
+}
+
+.gb-text {
+  border: 1px solid var(--fine);
+  padding: 12px 14px;
+  min-height: 8.4em;
+  resize: vertical;
+}
+
+.gb-nick::placeholder,
+.gb-link::placeholder,
+.gb-text::placeholder,
+.gb-captcha-value::placeholder {
+  color: var(--gray, var(--muted));
+  opacity: 0.85;
+}
+
+.gb-nick:focus,
+.gb-link:focus,
+.gb-text:focus,
+.gb-captcha-value:focus {
+  outline: none;
+  border-color: var(--red);
+}
+
+.gb-replying {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.gb-cancel-reply,
+.gb-captcha-refresh {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.gb-cancel-reply:hover,
+.gb-captcha-refresh:hover {
+  color: var(--red);
+}
+
+.gb-captcha {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.gb-captcha-img {
+  height: 44px;
+  width: auto;
+  border: 1px solid var(--fine);
+}
+
+.gb-captcha-value {
+  width: 110px;
+  flex: 0 0 auto;
+}
+
+.gb-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.gb-submit {
+  border: 1px solid var(--fine);
+  background: transparent;
+  color: var(--darkgray, inherit);
+  font-family: inherit;
+  font-size: 15.5px;
+  letter-spacing: 0.06em;
+  padding: 8px 22px;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.gb-submit:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.gb-submit:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.gb-status {
+  min-height: 1.4em;
+  margin: 12px 0 0;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.gb-status:empty {
+  display: none;
+}
+
+.gb-privacy {
+  margin: 6px 0 0;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.gb-privacy-link {
+  color: inherit;
+  border-bottom: 1px solid color-mix(in srgb, var(--muted) 45%, transparent);
+}
+
+.gb-privacy-link:hover {
+  color: var(--red);
+  border-bottom-color: color-mix(in srgb, var(--red) 45%, transparent);
+}
+
+.gb-list {
+  margin-top: 8px;
+}
+
+.gb-item {
+  padding: 26px 0;
+  border-top: 1px solid color-mix(in srgb, var(--fine) 60%, transparent);
+}
+
+.gb-list .gb-item:first-child {
+  border-top: 0;
+}
+
+.gb-item.gb-child {
+  padding: 18px 0 6px 26px;
+  border-top: 1px dashed color-mix(in srgb, var(--fine) 70%, transparent);
+}
+
+.gb-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.gb-who {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.gb-name {
+  font-size: 16.5px;
+  color: var(--darkgray, inherit);
+  overflow-wrap: anywhere;
+}
+
+.gb-name-link {
+  border-bottom: 1px solid transparent;
+}
+
+.gb-name-link:hover {
+  color: var(--red);
+  border-bottom-color: color-mix(in srgb, var(--red) 45%, transparent);
+}
+
+.gb-arrow {
+  font-size: 0.78em;
+  margin-left: 3px;
+  vertical-align: 0.15em;
+  color: var(--muted);
+}
+
+.gb-badge {
+  font-family: var(--sans);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--red);
+  border: 1px solid color-mix(in srgb, var(--red) 40%, transparent);
+  padding: 1px 5px;
+  border-radius: 2px;
+}
+
+.gb-date {
+  flex: 0 0 auto;
+  font-family: var(--en);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.gb-body {
+  margin: 12px 0 0;
+  font-size: 16.5px;
+  line-height: 1.95;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.gb-foot {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.gb-reply {
+  margin-top: 6px;
+  border: 0;
+  background: none;
+  padding: 0;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.gb-reply:hover {
+  color: var(--red);
+}
+
+.gb-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 22px;
+}
+
+.gb-more {
+  border: 1px solid var(--fine);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  padding: 6px 18px;
+  cursor: pointer;
+}
+
+.gb-more:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+@media (max-width: 760px) {
+  body[data-slug="author"] {
+    --wrap: 100%;
+  }
+
+  .author-head {
+    margin-top: 34px;
+  }
+
+  .author-head h1 {
+    font-size: 32px;
+  }
+
+  .author-head .author-en {
+    font-size: 16px;
+    margin-top: 9px;
+  }
+
+  body[data-slug="author"] .page-header .popover-hint,
+  body[data-slug="author"] article.popover-hint,
+  body[data-slug="author"] .page-footer {
+    width: calc(100% - 46px);
+  }
+
+  body[data-slug="author"] article.popover-hint {
+    margin-top: 30px;
+    font-size: 17px;
+    line-height: 1.92;
+  }
+
+  .author-poem {
+    margin-top: 62px;
+  }
+
+  .author-poem::before {
+    margin-bottom: 42px;
+  }
+
+  .author-poem .poem-title {
+    font-size: 19px;
+  }
+
+  .author-poem .poem-stanza {
+    font-size: 17px;
+    letter-spacing: 0.05em;
+  }
+
+  .author-years {
+    margin-top: 64px;
+  }
+
+  .ay-row {
+    grid-template-columns: 62px 1fr;
+    gap: 10px;
+  }
+
+  .guestbook {
+    margin-top: 64px;
+  }
+
+  /* 称呼与主页在窄屏上竖排 */
+  .gb-fields {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 400px) {
+  .author-poem .poem-stanza {
+    font-size: 16px;
+    letter-spacing: 0.02em;
+  }
+}
+
+/* 作者页的诗：markdown 里的 <br /> 会被 BeatBreak 换成 span.beat，
+   这里给它断行的能力（行距交给 poem-stanza 的 line-height）。 */
+.author-poem .beat {
+  display: block;
+  height: 0;
+}
+
+/* hidden 属性优先于 display:flex（否则未回复、无验证码时这两行会一直露着） */
+.gb-replying[hidden],
+.gb-captcha[hidden],
+.gb-more[hidden] {
+  display: none;
+}

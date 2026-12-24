@@ -88,6 +88,10 @@ export default (() => {
           </>
         )}
 
+        {/* 2026-12-24 作者页：给它一个独立的 canonical，免得哪天页面在别处被引用时认错源头。
+            其它页面保持原样，不动它们已有的 head。 */}
+        {fileData.slug === "author" && <link rel="canonical" href={socialUrl} />}
+
         <link rel="icon" href={iconPath} />
         <meta name="description" content={description} />
         <meta name="generator" content="Quartz" />

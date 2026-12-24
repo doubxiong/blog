@@ -38,6 +38,9 @@ import SiteFooter from "./SiteFooter"
 import ReadDepth from "./ReadDepth"
 import ReadRoute from "./ReadRoute"
 import LegacyTagContent from "./LegacyTagContent"
+import AuthorView from "./AuthorView"
+import AuthorYears from "./AuthorYears"
+import Guestbook from "./Guestbook"
 
 export {
   ArticleTitle,
@@ -80,4 +83,7 @@ export {
   ReadDepth,
   ReadRoute,
   LegacyTagContent,
+  AuthorView,
+  AuthorYears,
+  Guestbook,
 }

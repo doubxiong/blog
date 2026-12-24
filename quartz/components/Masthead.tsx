@@ -62,16 +62,16 @@ export default ((opts?: MastheadOptions) => {
     return (
       <header class="mast">
         <div class="mast-inner site-wrap">
-          {/* 2026-12-23：印章单独成链。此前整个 brand 是一个指向 / 的 <a>，
-              印章也被裹在里面，与「首页」重复、点不进栏目扉页。 */}
+          {/* 2026-12-24：三个元素各归各位。
+              云秋雁 → /author（个人小传）；刻舟（印章）→ /（博客名，回首页）；Doub Vaelin → /author。 */}
           <div class="brand">
-            <a class="name" href="/" aria-label="云秋雁 · 返回首页">
+            <a class="name" href="/author" aria-label="云秋雁 · 作者小传" title="云秋雁 · 作者小传">
               云秋雁
             </a>
-            <a class="seal" href="/刻舟/" aria-label="刻舟 · 栏目首页" title="刻舟 · 栏目首页">
+            <a class="seal" href="/" aria-label="刻舟 · 返回首页" title="刻舟 · 返回首页">
               刻舟
             </a>
-            <a class="en" href="/" aria-label="Doub Vaelin · 返回首页">
+            <a class="en" href="/author" aria-label="Doub Vaelin · 作者小传" title="Doub Vaelin · 作者小传">
               Doub Vaelin
             </a>
           </div>

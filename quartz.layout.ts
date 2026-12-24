@@ -24,6 +24,16 @@ export const sharedPageComponents: SharedLayout = {
       component: Component.YearEnd(),
       condition: (p) => slugOf(p) === "about",
     }),
+    // 作者页（2026-12-24）：小传正文与诗在 content/author.md 里，
+    // 正文之后接「行年」（与 /about 同一份年终数据）和「访客簿」（Artalk 独立线程）。
+    Component.ConditionalRender({
+      component: Component.AuthorYears(),
+      condition: (p) => slugOf(p) === "author",
+    }),
+    Component.ConditionalRender({
+      component: Component.Guestbook(),
+      condition: (p) => slugOf(p) === "author",
+    }),
     Component.ConditionalRender({ component: Component.Artalk(), condition: (p) => isArticle(p) }),
     Component.ConditionalRender({
       component: Component.PrevNext(),
@@ -56,6 +66,11 @@ export const defaultContentPageLayout: PageLayout = {
     Component.ConditionalRender({
       component: Component.ReadTools(),
       condition: (p) => isArticle(p),
+    }),
+    // 作者小传的署名（云秋雁 / Doub Vaelin）：小传正文前只有这一块，不再另加可见标题
+    Component.ConditionalRender({
+      component: Component.AuthorView(),
+      condition: (p) => slugOf(p) === "author",
     }),
     Component.ConditionalRender({
       component: Component.Title(),

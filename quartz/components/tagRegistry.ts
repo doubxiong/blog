@@ -35,7 +35,8 @@ export const TAGS: TagDef[] = [
     desc: "当年写日记的时候，总觉得这一天没什么好写的。如今看来，意见很大。",
   },
   { name: "史书无载", dim: "series", order: 2, desc: "古人若有异议，欢迎来信指正。" },
-  { name: "年终", dim: "series", order: 3, desc: "一年到头了，照例要写点东西。" },
+  { name: "聊以成文", dim: "series", order: 3, desc: "当时没能说赢，回来又想了好几天。" },
+  { name: "年终", dim: "series", order: 4, desc: "一年到头了，照例要写点东西。" },
   // 写什么：文章题材
   { name: "吃饭", dim: "topic", order: 1, desc: "桌上有些什么，跟谁一道吃的。" },
   { name: "花钱", dim: "topic", order: 2, desc: "买不买，值不值，买回来以后呢？" },
